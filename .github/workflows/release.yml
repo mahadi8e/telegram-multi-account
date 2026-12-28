@@ -12,6 +12,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
@@ -108,3 +110,20 @@ jobs:
           name: tg-release-apk
           path: TMessagesProj_App/build/outputs/apk/afat/release/*.apk
           if-no-files-found: error
+
+      # TG: publish the APK as a GitHub Release so the README download
+      # button (releases/latest/download/TG-Manager.apk) works without
+      # a GitHub account.
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)
+          apk=$(ls TMessagesProj_App/build/outputs/apk/afat/release/*.apk | head -1)
+          cp "$apk" TG-Manager.apk
+          sha256sum TG-Manager.apk > TG-Manager.apk.sha256
+          gh release create "v${version}-build${{ github.run_number }}" \
+            --repo "${{ github.repository }}" \
+            --title "TG Manager ${version} (build ${{ github.run_number }})" \
+            --notes "Signed release APK (com.tg.messenger). Unofficial fork of Telegram for Android - see the README for features and install notes. Verify with TG-Manager.apk.sha256." \
+            TG-Manager.apk TG-Manager.apk.sha256
