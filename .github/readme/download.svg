@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="110" viewBox="0 0 620 110" role="img" aria-label="Download the signed TG Manager APK">
+  <defs>
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a86e8"/>
+      <stop offset="1" stop-color="#0f66c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="620" height="110" rx="55" fill="url(#btn)"/>
+  <g transform="translate(38 28)" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 4v34"/>
+    <path d="M12 24l15 15 15-15"/>
+    <path d="M6 48h42"/>
+  </g>
+  <text x="112" y="70" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="41" font-weight="700" fill="#ffffff">Download APK</text>
+  <line x1="428" y1="24" x2="428" y2="86" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="452" y="69" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="35" fill="#ffffff">Android 6+</text>
+</svg>

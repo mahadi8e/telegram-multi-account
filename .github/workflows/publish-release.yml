@@ -1,0 +1,47 @@
+name: Publish Release
+
+# Publishes a finished release build's APK as a GitHub Release so the
+# README download button (releases/latest/download/TG-Manager.apk) works
+# without a GitHub account. Manual dispatch only: give it the run id of
+# a successful "Android Release Build" run and the release tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the successful release build"
+        required: true
+      tag:
+        description: "Release tag, e.g. v13.2.1"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tg-release-apk
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          apk=$(ls *.apk | head -1)
+          cp "$apk" TG-Manager.apk
+          sha256sum TG-Manager.apk > TG-Manager.apk.sha256
+          cat TG-Manager.apk.sha256
+          gh release create "${{ inputs.tag }}" \
+            --repo "${{ github.repository }}" \
+            --title "TG Manager ${{ inputs.tag }}" \
+            --notes "Signed release APK (com.tg.messenger). Unofficial fork of Telegram for Android — see the README for features and install notes. Verify with TG-Manager.apk.sha256." \
+            TG-Manager.apk TG-Manager.apk.sha256

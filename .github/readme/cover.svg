@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="TG Manager — unofficial Telegram client for Android, up to 100 accounts in one app">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a33"/>
+      <stop offset="1" stop-color="#14406e"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b93ec"/>
+      <stop offset="1" stop-color="#1466c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <g fill="none" stroke="#3d6ea8" stroke-width="2" stroke-dasharray="3 9" opacity="0.55">
+    <circle cx="1040" cy="70" r="120"/>
+    <circle cx="1120" cy="300" r="150"/>
+    <circle cx="920" cy="330" r="70"/>
+  </g>
+  <g fill="#5b8fc4" opacity="0.5">
+    <circle cx="980" cy="120" r="4"/>
+    <circle cx="1060" cy="210" r="5"/>
+    <circle cx="900" cy="70" r="3"/>
+    <circle cx="1140" cy="140" r="3"/>
+  </g>
+  <rect x="90" y="90" width="180" height="180" rx="42" fill="url(#icon)"/>
+  <g transform="translate(122 122) scale(4.85)">
+    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="#ffffff"/>
+  </g>
+  <text x="320" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="86" font-weight="700" fill="#ffffff">TG Manager</text>
+  <text x="324" y="234" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="35" fill="#bcd6f5">Unofficial Telegram client for Android</text>
+  <text x="324" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#8fb8e8">Up to 100 accounts · one active at a time</text>
+</svg>
